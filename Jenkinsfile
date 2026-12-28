@@ -38,7 +38,7 @@ pipeline {
     }
     post{
         success{
-            echo 'Pipeline completed successfully!'
+            echo 'Pipeline completed successfully! :)'
             archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
         }
         cleanup{
