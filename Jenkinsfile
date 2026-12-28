@@ -29,11 +29,21 @@ pipeline {
                 }
             }
         }
-        stage('build'){
+        stage('package'){
             steps{
                 echo 'Build'
                 sh 'mvn package -DskipTests -B -ntp '
             }
+        }
+    }
+    post{
+        success{
+            echo 'Pipeline completed successfully!'
+            archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+        }
+        cleanup{
+            echo 'Cleaning up...'
+            cleanWs()
         }
     }
 }
