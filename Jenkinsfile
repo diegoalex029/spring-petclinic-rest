@@ -5,7 +5,7 @@ pipeline {
         }
     }
     env{
-        MAVEN_OPTS = '-Dmaven.repo.local=$WORKSPACE/.m2/repository'
+        MAVEN_OPTS = '-Dmaven.repo.local=${WORKSPACE}/.m2/repository'
     }
     //tools{
     //    maven 'maven3.9.16'
