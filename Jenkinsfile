@@ -4,8 +4,8 @@ pipeline {
             image 'maven:3.10.3-eclipse-temurin-21-noble'
         }
     }
-    env{
-        MAVEN_OPTS = '-Dmaven.repo.local=${WORKSPACE}/.m2/repository'
+    environment{
+        MAVEN_OPTS = '-Dmaven.repo.local=$WORKSPACE/.m2/repository'
     }
     //tools{
     //    maven 'maven3.9.16'
