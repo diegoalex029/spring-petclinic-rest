@@ -2,8 +2,10 @@ pipeline {
     agent{
         docker {
             image 'maven:3.10.3-eclipse-temurin-21-noble'
-            args '-v /root/.m2:/root/.m2'
         }
+    }
+    env{
+        MAVEN_OPTS = '-Dmaven.repo.local=$WORKSPACE/.m2/repository'
     }
     //tools{
     //    maven 'maven3.9.16'
