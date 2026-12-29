@@ -1,8 +1,13 @@
 pipeline {
-    agent any
-    tools{
-        maven 'maven3.9.16'
+    agent{
+        docker {
+            image 'maven:3.10.3-eclipse-temurin-21-noble'
+            args '-v /root/.m2:/root/.m2'
+        }
     }
+    //tools{
+    //    maven 'maven3.9.16'
+    //}
     triggers{
         githubPush()
     }
