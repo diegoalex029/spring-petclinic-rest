@@ -42,6 +42,23 @@ pipeline {
                 sh 'mvn package -DskipTests -B -ntp '
             }
         }
+        stage('sonar'){
+            steps{
+                echo 'SonarQube Analysis'
+                withSonarQubeEnv('sonarqube'){
+                    sh 'env | sort'
+                    script{
+                        if(env.CHANGE_ID){
+                            sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -B -ntp -Dsonar.pullrequest.key=$env.CHANGE_ID -Dsonar.pullrequest.branch=$env.CHANGE_BRANCH -Dsonar.pullrequest.base=$env.CHANGE_TARGET'
+                        }else{
+                            def branchName = GIT_BRANCH.replaceAll('origin/', '')
+                            println "Branch name: ${branchName}"
+                            sh "mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -B -ntp -Dsonar.branch.name=${branchName} -Dsonar.branch.target=${branchName}"
+                        }
+                    }
+                }
+            }
+        }
     }
     post{
         success{
