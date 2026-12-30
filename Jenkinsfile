@@ -6,6 +6,7 @@ pipeline {
     }
     environment{
         MAVEN_OPTS = '-Dmaven.repo.local=$WORKSPACE/.m2/repository'
+        SONAR_USER_HOME = '$WORKSPACE/.sonar'
     }
     //tools{
     //    maven 'maven3.9.16'
